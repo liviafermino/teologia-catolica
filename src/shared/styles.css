@@ -34,6 +34,23 @@ summary{cursor:pointer;padding:.4rem 0}details p{margin:.2rem 0 .8rem;opacity:.8
 @media (max-width:640px){.header{padding:.6rem 1rem}.panel{padding:2rem 1.2rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.chain li{opacity:1}}
 
+/* Catálogo de santos */
+.saints-directory{max-width:1160px}
+.saints-directory__title{text-align:center;margin-bottom:2.5rem}
+.saints-directory__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:clamp(1rem,3vw,2rem)}
+.saints-directory__link{display:grid;gap:.65rem;text-align:center;text-decoration:none;min-width:0}
+.saints-directory__link img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--bronze);box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s}
+.saints-directory__link:hover img{transform:translateY(-4px);box-shadow:0 14px 30px rgba(201,162,75,.24)}
+.saints-directory__link span{font:italic 1.45rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--parch)}
+.saints-directory__link:hover span{color:var(--gold)}
+.saint-profile{max-width:900px}
+.saint-profile__back{display:inline-block;margin-bottom:1.5rem;color:var(--gold);text-decoration:none}
+.saint-profile__back:hover{text-decoration:underline}
+.saint-profile__tag{max-width:650px;margin:.5rem auto;color:var(--parch);opacity:.8}
+.saint-profile__section{margin-top:2rem;padding:1.25rem 1.5rem;background:var(--parch);color:var(--ink);border:1px solid var(--gold);border-radius:18px}
+.saint-profile__section h2{margin:0 0 .5rem;color:var(--bronze);font-size:1.8rem}
+.saint-profile__section p{margin:.35rem 0}
+
 /* ===== Diagrama circular: Quatro Pilares (tela de referência 1000 x 920) ===== */
 .pillars{background:var(--parch);color:var(--ink);max-width:none;padding:4rem 1rem}
 .pillars .section__title{color:var(--bronze)}.pillars .section__lead{color:var(--ink)}

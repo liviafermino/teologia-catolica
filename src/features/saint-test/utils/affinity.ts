@@ -4,7 +4,7 @@
  */
 import { ITEMS, POOL, itemById, type Item } from '../data/questions'
 import { DIFFS, MATCH_DIMS, TRAITS, dimById } from '../data/dimensions'
-import { SAINTS, saintById, type Conf, type Saint } from '../data/saints'
+import { SAINTS, saintById, type Conf, type Saint } from '../../saints/data/saints'
 
 export type Answers = Record<string, number> // Likert/frequência/facilidade: 1..5 · situacional: índice da alternativa · -1 = "não sei / não se aplica"
 export const SKIP = -1

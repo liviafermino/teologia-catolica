@@ -5,7 +5,7 @@ import SaintResult from '../components/SaintResult'
 import { useActiveSection } from '../../../shared/hooks/useActiveSection'
 import { scrollToId } from '../../../shared/utils/scroll'
 import { CORE, ITEMS, MAX_ADAPTIVE, SCALES, itemById } from '../data/questions'
-import { SAINTS } from '../data/saints'
+import { SAINTS } from '../../saints/data/saints'
 import { SKIP, compute, hashStr, nextAdaptive, shuffled, type Answers } from '../utils/affinity'
 
 const KEY = 'saintTest:v1'

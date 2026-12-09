@@ -9,6 +9,7 @@ import DonsPage from '../features/spiritual-gifts/DonsPage'
 import SinPage from '../features/sin/SinPage'
 import ChatWidget from '../features/chatbot/components/ChatWidget'
 import SaintTestPage from '../features/saint-test/pages/SaintTestPage'
+import SaintsPage from '../features/saints/pages/SaintsPage'
 import { CristologiaPage, MariologiaPage, AngelologiaPage, EscatologiaPage } from '../features/treatises/pages/TreatisePages'
 import SubNav from '../shared/components/SubNav'
 import { useActiveSection } from '../shared/hooks/useActiveSection'
@@ -16,8 +17,8 @@ import { scrollToId } from '../shared/utils/scroll'
 
 const chain = ['Deus','Criação','Homem','Pecado','Morte','Cristo e Redenção','Graça e Sacramentos','Igreja','Vida Cristã','Vida Eterna']
 // Menu superior: leva APENAS a outras páginas. Os tópicos de cada página ficam na barra "Nesta página" (SubNav).
-const pageLinks: [string, string][] = [['', 'Início'], ['dons', 'Dons do Espírito'], ['pecado', 'O Pecado'], ['cristologia', 'Cristologia'], ['mariologia', 'Mariologia'], ['angelologia', 'Angelologia e Demonologia'], ['escatologia', 'Escatologia'], ['teste', 'Teste dos Santos']]
-const ROUTES: Record<string, () => JSX.Element> = { dons: DonsPage, pecado: SinPage, cristologia: CristologiaPage, mariologia: MariologiaPage, angelologia: AngelologiaPage, escatologia: EscatologiaPage, teste: SaintTestPage }
+const pageLinks: [string, string][] = [['', 'Início'], ['dons', 'Dons do Espírito'], ['pecado', 'O Pecado'], ['cristologia', 'Cristologia'], ['mariologia', 'Mariologia'], ['angelologia', 'Angelologia e Demonologia'], ['escatologia', 'Escatologia'], ['santos', 'Santos'], ['teste', 'Teste dos Santos']]
+const ROUTES: Record<string, () => JSX.Element> = { dons: DonsPage, pecado: SinPage, cristologia: CristologiaPage, mariologia: MariologiaPage, angelologia: AngelologiaPage, escatologia: EscatologiaPage, santos: () => <SaintsPage saintId={decodeURIComponent(window.location.hash.split('/')[2] ?? '')} />, teste: SaintTestPage }
 const homeTopics = [{ id: 'pilares', label: 'Quatro Pilares' }, { id: 'diagrama', label: 'Grande Narrativa' }, { id: 'sacramentos', label: 'Sacramentos' }, { id: 'pensadores', label: 'Santos e Teólogos' }, { id: 'referencias', label: 'Referências' }]
 
 export default function App() {
@@ -32,7 +33,7 @@ export default function App() {
   const route = Object.keys(ROUTES).find((k) => hash.startsWith(`#/${k}`)) ?? 'home'
   const Page = ROUTES[route]
   const homeActive = useActiveSection(homeTopics.map((t) => t.id))
-  useEffect(() => { window.scrollTo(0, 0) }, [route])
+  useEffect(() => { window.scrollTo(0, 0) }, [route, hash])
   const selected = concepts.find((c) => c.id === selectedId) ?? null
 
   return (

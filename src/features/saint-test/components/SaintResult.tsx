@@ -5,7 +5,7 @@ import { useActiveSection } from '../../../shared/hooks/useActiveSection'
 import { scrollToId } from '../../../shared/utils/scroll'
 import { attentionPoints, compute, composeRoles, describePos, headline, matchSaints, saintById, type Answers, type Match, type Pick } from '../utils/affinity'
 import { AXES, TRAITS, dimById } from '../data/dimensions'
-import { SAINTS, type Saint } from '../data/saints'
+import { SAINTS, type Saint } from '../../saints/data/saints'
 
 const NOTICE = 'Este teste é uma ferramenta de autoconhecimento inspirada em vidas e trajetórias da espiritualidade católica. Ele identifica tendências autorrelatadas e afinidades interpretativas; não mede santidade, graça, virtudes sobrenaturais, vocação ou condição psicológica. O status eclesial é uma informação independente e não altera a pontuação. Os resultados são sugestões de reflexão, não rótulos definitivos nem orientação espiritual individual.'
 const TOPICS = [{ id: 'res-topo', label: 'Resultado' }, { id: 'res-porque', label: 'Por que esta afinidade' }, { id: 'res-ranking', label: '10 mais próximos' }, { id: 'res-dims', label: 'Eixos e dimensões' }, { id: 'res-atencao', label: 'Pontos de atenção' }, { id: 'res-limites', label: 'Limites e método' }]
