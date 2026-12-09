@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import SubNav from '../components/SubNav'
-import { capitalSins, churchPrecepts, commandments, confessionSteps, mortalConditions } from '../data/sin'
+import SubNav from '../../shared/components/SubNav'
+import { capitalSins, churchPrecepts, commandments, confessionSteps, mortalConditions } from './data/sin'
 
 type Tab = 'natureza' | 'mandamentos' | 'capitais'
 const tabs: [Tab, string][] = [['natureza', 'O que é pecado'], ['mandamentos', 'Os Mandamentos'], ['capitais', 'Os Sete Capitais']]

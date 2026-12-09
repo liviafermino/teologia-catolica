@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { gifts, notThey, growth } from '../data/dons'
-import SubNav from '../components/SubNav'
-import { useActiveSection } from '../hooks/useActiveSection'
-import { scrollToId } from '../utils/scroll'
+import { gifts, notThey, growth } from './data/dons'
+import SubNav from '../../shared/components/SubNav'
+import { useActiveSection } from '../../shared/hooks/useActiveSection'
+import { scrollToId } from '../../shared/utils/scroll'
 
 const topics = [{ id: 'dons-sete', label: 'Os sete dons' }, { id: 'dons-nao-sao', label: 'O que não são' }, { id: 'dons-relacao', label: 'Batismo e Confirmação' }, { id: 'dons-crescer', label: 'Como crescer' }]
 

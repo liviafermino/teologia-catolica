@@ -2,9 +2,9 @@
  * Motor determinístico do teste: pontuação, cobertura, seleção adaptativa, correspondência com santos e papéis do resultado.
  * Nenhuma etapa usa IA generativa nem aleatoriedade: as mesmas respostas sempre geram os mesmos números (Especificação §13.3).
  */
-import { ITEMS, POOL, itemById, type Item } from '../data/test/questions'
-import { DIFFS, MATCH_DIMS, TRAITS, dimById } from '../data/test/dimensions'
-import { SAINTS, saintById, type Conf, type Saint } from '../data/test/saints'
+import { ITEMS, POOL, itemById, type Item } from '../data/questions'
+import { DIFFS, MATCH_DIMS, TRAITS, dimById } from '../data/dimensions'
+import { SAINTS, saintById, type Conf, type Saint } from '../data/saints'
 
 export type Answers = Record<string, number> // Likert/frequência/facilidade: 1..5 · situacional: índice da alternativa · -1 = "não sei / não se aplica"
 export const SKIP = -1

@@ -1,8 +1,8 @@
 import TreatisePage, { type Treatise, type TreatiseMeta } from '../components/TreatisePage'
-import cristologia from '../data/treatises/cristologia.json'
-import mariologia from '../data/treatises/mariologia.json'
-import angelologia from '../data/treatises/angelologia.json'
-import escatologia from '../data/treatises/escatologia.json'
+import cristologia from '../data/cristologia.json'
+import mariologia from '../data/mariologia.json'
+import angelologia from '../data/angelologia.json'
+import escatologia from '../data/escatologia.json'
 
 // O texto de cada tratado vem de src/data/treatises/*.json (extraído dos PDFs de estudo).
 const as = (d: unknown) => d as Treatise

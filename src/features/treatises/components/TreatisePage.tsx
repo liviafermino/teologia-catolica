@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import SubNav from './SubNav'
+import SubNav from '../../../shared/components/SubNav'
 
 export interface Block { t: 'p' | 'li'; x: string }
 export interface TreatiseSection { title: string | null; b: Block[] }

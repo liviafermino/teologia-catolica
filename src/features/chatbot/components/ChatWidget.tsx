@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { askCatholicBot, type ChatMessage } from '../../services/chatService'
-import { BOT_NAME, DISCLAIMER, SUGGESTIONS, WELCOME } from '../../data/chatbot'
+import { askCatholicBot, type ChatMessage } from '../services/chatService'
+import { BOT_NAME, DISCLAIMER, SUGGESTIONS, WELCOME } from '../data/chatbot'
 
 const STORE = 'chat:v1'
 const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36)
