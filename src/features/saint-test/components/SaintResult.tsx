@@ -4,13 +4,14 @@ import SubNav from '../../../shared/components/SubNav'
 import { useActiveSection } from '../../../shared/hooks/useActiveSection'
 import { scrollToId } from '../../../shared/utils/scroll'
 import { attentionPoints, compute, composeRoles, describePos, headline, matchSaints, saintById, type Answers, type Match, type Pick } from '../utils/affinity'
-import { AXES, TRAITS, dimById } from '../data/dimensions'
+import { AXES, MATCH_DIMS, TRAITS, dimById } from '../data/dimensions'
 import { SAINTS, type Saint } from '../../saints/data/saints'
 
 const NOTICE = 'Este teste é uma ferramenta de autoconhecimento inspirada em vidas e trajetórias da espiritualidade católica. Ele identifica tendências autorrelatadas e afinidades interpretativas; não mede santidade, graça, virtudes sobrenaturais, vocação ou condição psicológica. O status eclesial é uma informação independente e não altera a pontuação. Os resultados são sugestões de reflexão, não rótulos definitivos nem orientação espiritual individual.'
 const TOPICS = [{ id: 'res-topo', label: 'Resultado' }, { id: 'res-porque', label: 'Por que esta afinidade' }, { id: 'res-ranking', label: '10 mais próximos' }, { id: 'res-dims', label: 'Eixos e dimensões' }, { id: 'res-atencao', label: 'Pontos de atenção' }, { id: 'res-limites', label: 'Limites e método' }]
 const LEVEL_TXT = { 'sem dados': 'sem dados', limitada: 'evidência limitada', moderada: 'evidência moderada', consistente: 'mais consistente' } as const
 const UNC = { 'sem dados': 50, limitada: 22, moderada: 12, consistente: 6 } as const
+const COMPARABLE_SAINT_COUNT = SAINTS.filter((saint) => MATCH_DIMS.filter((id) => saint.est[id]).length >= 3).length
 
 const fallbackPortrait = (name: string) => {
   const initials = name.replace(/^(Santo|Santa|São|Sã|Venerável|Serva de Deus|Servo de Deus)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
@@ -18,7 +19,7 @@ const fallbackPortrait = (name: string) => {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 }
 
-export const Img = ({ s, className }: { s: Saint; className?: string }) => <img className={className} src={`/images/santos/${s.id}.jpg`} alt={s.name} loading="lazy" style={{ objectPosition: s.pos }} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackPortrait(s.name) }} />
+export const Img = ({ s, className }: { s: Saint; className?: string }) => <img className={className} src={`/images/santos/${s.image ?? `${s.id}.jpg`}`} alt={s.name} loading="lazy" style={{ objectPosition: s.pos }} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = fallbackPortrait(s.name) }} />
 
 /** Contagem animada do índice (respeita prefers-reduced-motion). */
 function useCountUp(to: number) {
@@ -33,16 +34,18 @@ function useCountUp(to: number) {
   return v
 }
 
-function AxisBar({ id, score, level }: { id: string; score: number; level: keyof typeof UNC }) {
+function AxisBar({ id, score, level, saintScore }: { id: string; score: number; level: keyof typeof UNC; saintScore?: number }) {
   const d = dimById(id), pos = ((score + 1) / 2) * 100, unc = UNC[level]
+  const saintPos = saintScore == null ? undefined : ((saintScore + 1) / 2) * 100
   return (
-    <div className="ax" title={`${d.name}: ${describePos(id, score)} · ${LEVEL_TXT[level]}`}>
+    <div className="ax" title={`${d.name}: você — ${describePos(id, score)} · ${LEVEL_TXT[level]}${saintScore == null ? ' · perfil do santo sem avaliação neste eixo' : ` · santo — ${describePos(id, saintScore)}`}`}>
       <span className={score < -0.1 ? 'is-on' : ''}>{d.a}</span>
-      <div className="ax__track" role="img" aria-label={`${d.name}: ${describePos(id, score)}`}>
+      <div className="ax__track" role="img" aria-label={`${d.name}: você, ${describePos(id, score)}${saintScore == null ? '; perfil do santo não avaliado' : `; santo, ${describePos(id, saintScore)}`}`}>
         <i className="ax__unc" style={{ left: `${Math.max(0, pos - unc / 2)}%`, width: `${Math.min(100, unc)}%` }} />
         <i className="ax__mid" />
         <motion.b className="ax__fill" initial={{ width: 0 }} animate={{ width: `${Math.abs(pos - 50)}%` }} style={{ left: pos < 50 ? `${pos}%` : '50%' }} transition={{ duration: 0.9 }} />
         <motion.u className="ax__dot" initial={{ left: '50%' }} animate={{ left: `${pos}%` }} transition={{ duration: 0.9 }} />
+        {saintPos != null && <i className="ax__saint-dot" style={{ left: `${saintPos}%` }} aria-hidden="true" />}
       </div>
       <span className={score > 0.1 ? 'is-on' : ''}>{d.b}</span>
     </div>
@@ -117,7 +120,7 @@ export default function SaintResult({ answers, onRestart }: { answers: Answers; 
               </div>
             </motion.article>
 
-            <aside className="rpanel raxes"><h3>Seus 8 eixos</h3>{AXES.map((a) => <AxisBar key={a.id} id={a.id} score={profile[a.id].score} level={profile[a.id].level} />)}<p className="note">Centro = posição intermediária. A faixa clara indica a incerteza da estimativa.</p></aside>
+            <aside className="rpanel raxes"><h3>Seus 8 eixos</h3>{AXES.map((a) => <AxisBar key={a.id} id={a.id} score={profile[a.id].score} level={profile[a.id].level} saintScore={P.match.saint.est[a.id]?.[0]} />)}<p className="ax__legend"><span><i className="ax__legend-user" /> Você</span><span><i className="ax__legend-saint" /> {P.match.saint.name}</span></p><p className="note">A faixa clara indica a incerteza da sua estimativa; eixos sem evidência suficiente para o perfil do santo não recebem marcação.</p></aside>
 
             <aside className="rpanel rother"><h3>Outras referências</h3>
               {picks.slice(1).map((x) => x.pick && (
@@ -146,7 +149,7 @@ export default function SaintResult({ answers, onRestart }: { answers: Answers; 
 
         <section id="res-ranking" className="block">
           <h2>As 10 figuras com maior afinidade</h2>
-          <p className="note">A lista mostra as dez maiores afinidades nesta base de {SAINTS.length} pessoas da espiritualidade católica. O índice é interno e relativo; não é probabilidade nem porcentagem de semelhança real. O status eclesial aparece separado e não altera o resultado. Clique em um nome para conhecer o perfil.</p>
+          <p className="note">O catálogo tem {SAINTS.length} pessoas da espiritualidade católica; {COMPARABLE_SAINT_COUNT} têm estimativas editoriais em pelo menos três dimensões e podem entrar no comparador. Os 400 registros catalográficos novos ainda não recebem pontuação, para não inventar perfis sem evidências individuais. O índice é interno e relativo; não é probabilidade nem porcentagem de semelhança real. O status eclesial aparece separado e não altera o resultado. Clique em um nome para conhecer o perfil.</p>
           <p className="note">Perfis com menos de três dimensões comparáveis ficam fora do ranking, para evitar estimativas baseadas em evidência insuficiente.</p>
           <div className="rank">
             {topTen.map((m, i) => (
@@ -180,7 +183,7 @@ export default function SaintResult({ answers, onRestart }: { answers: Answers; 
           <blockquote className="tp__epi" style={{ fontSize: '1.05rem' }}>{NOTICE}</blockquote>
           <details className="acc"><summary>Como o índice é calculado</summary>
             <p>Cada resposta soma pesos fixos e versionados às dimensões (instrumento v1.0, piloto). Eixos variam de −1 (polo A) a +1 (polo B); as demais dimensões são exibidas de 0 a 100. A afinidade com cada santo é uma distância ponderada entre seu perfil e o perfil do santo, calculada só nas dimensões em que há resposta sua e avaliação suficiente do santo; avaliações de menor evidência pesam menos, e dimensões não avaliadas são ignoradas, nunca tratadas como zero. Perfis com pouca base comparável sofrem um pequeno desconto. Os três papéis são escolhidos separadamente: principal (maior afinidade global), complementar (facetas marcantes que o principal não cobre) e crescimento (santo com evidência forte numa dimensão em que você pontua menos ou ligada a um ponto de atenção).</p>
-            <p>Os perfis das figuras são <strong>estimativas editoriais</strong>, em fase de protótipo, ainda sem revisão por especialistas. Com vinte figuras, ainda há forte presença de religiosos e escritores, o que pode influenciar os resultados. Os pesos das perguntas são hipóteses de projeto: o teste ainda não tem validação psicométrica.</p></details>
+            <p>Os perfis pontuados são <strong>estimativas editoriais</strong>, em fase de protótipo, ainda sem revisão por especialistas. O catálogo tem 500 entradas, mas as 400 figuras adicionadas nesta etapa permanecem fora da pontuação até que haja documentação biográfica suficiente para avaliar cada uma. A base pontuada ainda tem forte presença de religiosos e escritores, o que pode influenciar os resultados. Os pesos das perguntas são hipóteses de projeto: o teste ainda não tem validação psicométrica.</p></details>
           <div className="res__actions"><button className="btn" onClick={onRestart}>Refazer o teste</button><button className="btn btn--ghost" onClick={copy}>{copied ? 'Copiado!' : 'Copiar resumo'}</button></div>
         </section>
       </main>

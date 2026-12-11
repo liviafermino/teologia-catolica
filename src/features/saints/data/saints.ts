@@ -1,5 +1,10 @@
+import { FEMALE_FIGURES } from './femaleFigures'
+import { DOCUMENT_FIGURES } from './documentFigures'
+import { ADDITIONAL_SAINTS } from './additionalSaints'
+import { CATALOG_EXPANSION } from './catalogExpansion'
+
 /**
- * Perfis de pessoas da espiritualidade católica para o teste (protótipo com 20). Fontes: perfis técnicos fornecidos para as duas etapas.
+ * Perfis de pessoas da espiritualidade católica. Fontes: perfis técnicos fornecidos para as duas etapas.
  * Três camadas separadas: `evid` (fatos/testemunhos), `est` (INTERPRETAÇÃO editorial moderada) e `limits` (inferências proibidas).
  * `est`: dimensão → [valor de -1 a +1, confiança 'h'|'m'|'l']. Dimensão ausente = NÃO AVALIADA (nunca é zero).
  * Os valores numéricos são hipóteses de projeto derivadas das faixas qualitativas dos perfis; revisar com especialistas.
@@ -8,6 +13,7 @@
 export type Conf = 'h' | 'm' | 'l'
 export interface Saint {
   id: string; name: string; dates: string; tag: string; pos: string
+  image?: string
   life: string; god: string; trait: string
   evid: [string, string, string][]
   est: Record<string, [number, Conf]>
@@ -16,7 +22,7 @@ export interface Saint {
 }
 export const CONF_LABEL: Record<Conf, string> = { h: 'evidência forte', m: 'evidência média', l: 'inferência contextual' }
 
-export const SAINTS: Saint[] = [
+const BASE_SAINTS: Saint[] = [
   { id: 'agostinho', name: 'Santo Agostinho de Hipona', dates: '354–430', tag: 'Busca da verdade, interioridade, conversão e elaboração intelectual', pos: 'center 20%',
     life: 'Professor de retórica no norte da África, passou por várias correntes filosóficas e religiosas até converter-se em Milão, influenciado pela oração de sua mãe, Santa Mônica, pela leitura das Escrituras e pela pregação de Santo Ambrósio. Tornou-se presbítero e bispo de Hipona.',
     god: 'Para ele, a vida espiritual começa na busca sincera da verdade e repousa em Deus: nenhum prazer ou conhecimento criado preenche o coração humano. A conversão envolveu arrependimento, entrega da vontade e transformação contínua pela graça, com humildade e amor ordenado.',
@@ -188,4 +194,5 @@ export const SAINTS: Saint[] = [
     growth: 'Diante de um problema, como combino iniciativa, colaboração e planejamento para sustentar uma solução?', sources: 'Obras Sociais Irmã Dulce; Santa Sé, canonização de 13 out. 2019; documentação biográfica e eclesial.',
     ecclesialStatus: 'Santa — canonizada em 13 de outubro de 2019', statusVerified: '2026-12-08', statusSource: 'Santa Sé, canonização de 13 out. 2019.' },
 ]
+export const SAINTS: Saint[] = [...BASE_SAINTS, ...FEMALE_FIGURES, ...DOCUMENT_FIGURES, ...ADDITIONAL_SAINTS, ...CATALOG_EXPANSION]
 export const saintById = (id: string): Saint => SAINTS.find((s) => s.id === id)!
