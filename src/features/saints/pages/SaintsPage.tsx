@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { SAINTS } from '../data/saints'
 
 type SaintsPageProps = { saintId?: string }
@@ -15,6 +15,15 @@ const alphabetizedSaints = [...SAINTS].sort((a, b) =>
   nameForSorting(a.name).localeCompare(nameForSorting(b.name), 'pt-BR', { sensitivity: 'base' }) ||
   a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }),
 )
+
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+const saintGroups = alphabet.map((letter) => ({
+  letter,
+  saints: alphabetizedSaints.filter((saint) =>
+    nameForSorting(saint.name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().startsWith(letter),
+  ),
+})).filter((group) => group.saints.length > 0)
+const availableLetters = new Set(saintGroups.map((group) => group.letter))
 
 function normalizeSearch(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim()
@@ -67,6 +76,68 @@ function portraitFallback(name: string) {
 
 export default function SaintsPage({ saintId }: SaintsPageProps) {
   const [query, setQuery] = useState('')
+  const [activeLetter, setActiveLetter] = useState(saintGroups[0]?.letter ?? 'A')
+  const alphabetRef = useRef<HTMLElement>(null)
+  const draggingPointer = useRef<number | null>(null)
+
+  useEffect(() => {
+    if (saintId) return
+    const sections = saintGroups.map(({ letter }) => ({
+      letter,
+      element: document.getElementById(`saints-letter-${letter}`),
+    })).filter((section) => section.element !== null)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height ?? 60
+      let current = sections[0]?.letter
+      for (const section of sections) {
+        if (section.element!.getBoundingClientRect().top > headerHeight + 32) break
+        current = section.letter
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1]?.letter ?? current
+      }
+      if (current) setActiveLetter(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [saintId])
+
+  const goToLetter = (letter: string) => {
+    if (!availableLetters.has(letter)) return
+    const section = document.getElementById(`saints-letter-${letter}`)
+    if (!section) return
+    const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height ?? 60
+    window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - headerHeight - 20, behavior: 'instant' })
+    setActiveLetter(letter)
+  }
+
+  const selectLetterAt = (clientY: number) => {
+    const bounds = alphabetRef.current?.getBoundingClientRect()
+    if (!bounds || bounds.height === 0) return
+    const index = Math.max(0, Math.min(alphabet.length - 1, Math.floor((clientY - bounds.top) / bounds.height * alphabet.length)))
+    goToLetter(alphabet[index])
+  }
+  const startAlphabetDrag = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.button !== 0) return
+    event.preventDefault()
+    draggingPointer.current = event.pointerId
+    event.currentTarget.setPointerCapture(event.pointerId)
+    selectLetterAt(event.clientY)
+  }
+  const endAlphabetDrag = (event: ReactPointerEvent<HTMLElement>) => {
+    if (draggingPointer.current === event.pointerId) draggingPointer.current = null
+  }
   const suggestions = useMemo(() => {
     if (!query.trim()) return []
     return SAINTS.map((item) => ({ item, score: searchScore(query, item.name) }))
@@ -99,7 +170,7 @@ export default function SaintsPage({ saintId }: SaintsPageProps) {
         <section className="saint-profile__section saint-profile__intro">
           <img className="saint-profile__portrait" src={`/images/santos/${saint.image ?? `${saint.id}.jpg`}`} alt={`Retrato de ${saint.name}`} style={{ objectPosition: saint.pos }} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = portraitFallback(saint.name) }} />
           <h2>Vida</h2>
-          <p>{saint.life}</p>
+          {saint.life.split(/\n{2,}/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           <h2>{saint.evid.length ? 'Como se relacionava com Deus' : 'Tradição espiritual'}</h2>
           <p>{saint.god}</p>
           {saint.evid.length > 0 && <p className="sd__trait"><em>Traço espiritual:</em> {saint.trait}</p>}
@@ -111,13 +182,13 @@ export default function SaintsPage({ saintId }: SaintsPageProps) {
               <div key={aspect}><strong>{aspect}</strong><small>{level}</small><span>{description}</span></div>
             ))}
           </div>
-        </section> : <section className="saint-profile__section"><h2>Perfil introdutório</h2><p>Esta figura foi acrescentada ao catálogo, mas ainda não tem um conjunto de fontes biográficas individuais suficiente para a análise comparativa do teste. O status eclesial é uma classificação preliminar indicada na fonte citada e deve ser confirmado em registro oficial.</p></section>}
+        </section> : <section className="saint-profile__section"><h2>Perfil introdutório</h2><p>Esta ficha ainda não possui estimativas individuais suficientes para a análise comparativa do teste. O status eclesial é uma classificação preliminar indicada na fonte citada e deve ser confirmado em registro oficial.</p></section>}
         <section className="saint-profile__section">
           <h2>Limites do perfil</h2>
           <p>{saint.limits}</p>
         </section>
         <aside className="sd__ask"><small>Para refletir</small><p>{saint.growth}</p></aside>
-        <p className="note">Fontes para leitura: {saint.sources}</p>
+        <p className="note">Fontes para leitura: {saint.sources} {saint.sourceUrl && <a href={saint.sourceUrl} target="_blank" rel="noreferrer">Consultar a fonte</a>} {saint.licenseUrl && <a href={saint.licenseUrl} target="_blank" rel="noreferrer">{saint.licenseLabel}</a>}</p>
         {saint.statusSource && <p className="note">Fonte do status eclesial: {saint.statusSource}</p>}
       </main>
     )
@@ -138,14 +209,42 @@ export default function SaintsPage({ saintId }: SaintsPageProps) {
           )) : <p>Nenhum nome parecido encontrado. Tente outro trecho do nome.</p>}
         </div>}
       </div>
-      <div className="saints-directory__grid">
-        {alphabetizedSaints.map((item) => (
+      <nav
+        ref={alphabetRef}
+        className="saints-alphabet"
+        aria-label="Navegação alfabética dos santos"
+        onPointerDown={startAlphabetDrag}
+        onPointerMove={(event) => {
+          if (draggingPointer.current === event.pointerId) selectLetterAt(event.clientY)
+        }}
+        onPointerUp={endAlphabetDrag}
+        onPointerCancel={endAlphabetDrag}
+        onLostPointerCapture={endAlphabetDrag}
+      >
+        {alphabet.map((letter) => (
+          <button
+            key={letter}
+            type="button"
+            aria-label={`Ir para a letra ${letter}`}
+            aria-current={activeLetter === letter ? 'location' : undefined}
+            aria-disabled={!availableLetters.has(letter)}
+            onClick={(event) => { if (event.detail === 0) goToLetter(letter) }}
+          >{letter}</button>
+        ))}
+      </nav>
+      {saintGroups.map(({ letter, saints }) => (
+        <section className="saints-directory__group" id={`saints-letter-${letter}`} key={letter} aria-label={`Santos com a letra ${letter}`}>
+          <h2 className="saints-directory__letter">{letter}</h2>
+          <div className="saints-directory__grid">
+          {saints.map((item) => (
           <a className="saints-directory__link" href={`#/santos/${item.id}`} key={item.id} aria-label={`Conheça ${item.name}`}>
             <img src={`/images/santos/${item.image ?? `${item.id}.jpg`}`} alt={item.name} loading="lazy" style={{ objectPosition: item.pos }} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = portraitFallback(item.name) }} />
             <span>{item.name}</span>
           </a>
-        ))}
-      </div>
+          ))}
+          </div>
+        </section>
+      ))}
       <p className="saints-directory__credits"><a href="/images/santos/ATTRIBUTIONS.md" target="_blank" rel="noreferrer">Créditos e licenças das imagens</a></p>
     </main>
   )

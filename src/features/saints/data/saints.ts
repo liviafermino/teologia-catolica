@@ -1,3 +1,4 @@
+import { SAINT_PORTRAITS } from './saintPortraits'
 import { FEMALE_FIGURES } from './femaleFigures'
 import { DOCUMENT_FIGURES } from './documentFigures'
 import { ADDITIONAL_SAINTS } from './additionalSaints'
@@ -14,6 +15,7 @@ export type Conf = 'h' | 'm' | 'l'
 export interface Saint {
   id: string; name: string; dates: string; tag: string; pos: string
   image?: string
+  sourceUrl?: string; licenseUrl?: string; licenseLabel?: string
   life: string; god: string; trait: string
   evid: [string, string, string][]
   est: Record<string, [number, Conf]>
@@ -194,5 +196,5 @@ const BASE_SAINTS: Saint[] = [
     growth: 'Diante de um problema, como combino iniciativa, colaboração e planejamento para sustentar uma solução?', sources: 'Obras Sociais Irmã Dulce; Santa Sé, canonização de 13 out. 2019; documentação biográfica e eclesial.',
     ecclesialStatus: 'Santa — canonizada em 13 de outubro de 2019', statusVerified: '2026-12-08', statusSource: 'Santa Sé, canonização de 13 out. 2019.' },
 ]
-export const SAINTS: Saint[] = [...BASE_SAINTS, ...FEMALE_FIGURES, ...DOCUMENT_FIGURES, ...ADDITIONAL_SAINTS, ...CATALOG_EXPANSION]
+export const SAINTS: Saint[] = [...BASE_SAINTS, ...FEMALE_FIGURES, ...DOCUMENT_FIGURES, ...ADDITIONAL_SAINTS, ...CATALOG_EXPANSION].map((saint) => SAINT_PORTRAITS[saint.id] ? { ...saint, image: SAINT_PORTRAITS[saint.id] } : saint)
 export const saintById = (id: string): Saint => SAINTS.find((s) => s.id === id)!

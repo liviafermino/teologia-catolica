@@ -1,6 +1,6 @@
 import type { Saint } from './saints'
 
-type ProfileSeed = Omit<Saint, 'pos' | 'ecclesialStatus' | 'statusVerified' | 'statusSource'> & {
+type ProfileSeed = Omit<Saint, 'pos' | 'sources' | 'ecclesialStatus' | 'statusVerified' | 'statusSource'> & {
   evidenceSource: string
 }
 

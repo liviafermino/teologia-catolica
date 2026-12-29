@@ -1,4 +1,7 @@
 import type { Saint } from './saints'
+import { CATALOG_BIOGRAPHIES } from './catalogBiographies'
+import { CATALOG_SUPPLEMENT } from './catalogSupplement'
+import { CATALOG_TEST_PROFILES } from './catalogTestProfiles'
 
 type Seed = { id: string; name: string; dates: string; focus: string; summary: string; image?: string }
 
@@ -24,7 +27,7 @@ const WOMEN: Seed[] = [
   { id: 'anne-line', name: 'Santa Ana Line', dates: 'c. 1567–1601', focus: 'Leiga inglesa', summary: 'Leiga católica inglesa, ajudou a acolher sacerdotes em período de perseguição e foi executada em Tyburn.' },
   { id: 'anne-bartholomew', name: 'Santa Ana de São Bartolomeu', dates: '1549–1626', focus: 'Carmelita e escritora', summary: 'Carmelita espanhola, colaborou com Teresa de Ávila nas fundações e levou a reforma carmelita à França.' },
   { id: 'anne-javouhey', name: 'Santa Ana Maria Javouhey', dates: '1779–1851', focus: 'Fundadora e missionária', summary: 'Fundou as Irmãs de São José de Cluny e organizou missões e obras educativas em vários territórios.' },
-  { id: 'anysia-salonica', name: 'Santa Anísia de Tessalônica', dates: 'm. c. 304', focus: 'Mártir da Igreja antiga', summary: 'Cristã venerada em Tessalônica; relatos antigos a apresentam como mártir durante a perseguição de Maximiano.' },
+  { id: 'anysia-salonica', name: 'Santa Anísia de Tessalônica', dates: 'm. c. 304', focus: 'Mártir da Igreja antiga', summary: 'Cristã venerada em Tessalônica; relatos antigos a apresentam como mártir durante a perseguição de Maximiano.', image: 'anysia-salonica.png' },
   { id: 'apolonia-alexandria', name: 'Santa Apolônia de Alexandria', dates: 'm. c. 249', focus: 'Mártir da Igreja antiga', summary: 'Diaconisa idosa de Alexandria, é lembrada por sua morte durante a perseguição de Décio.' },
   { id: 'aquilina-biblos', name: 'Santa Aquilina de Biblos', dates: 'c. 281–293', focus: 'Mártir da Igreja antiga', summary: 'A tradição cristã oriental a recorda como jovem mártir da cidade fenícia de Biblos.' },
   { id: 'asella-roma', name: 'Santa Asela de Roma', dates: 'c. 334–406', focus: 'Vida ascética', summary: 'Virgem consagrada de Roma, viveu uma vida de oração e disciplina; São Jerônimo a menciona em uma carta.' },
@@ -108,7 +111,7 @@ const WOMEN: Seed[] = [
   { id: 'mary-euphrasia-pelletier', name: 'Santa Maria Eufrásia Pelletier', dates: '1796–1868', focus: 'Fundadora e educadora', summary: 'Fundou a Congregação de Nossa Senhora da Caridade do Bom Pastor e organizou casas de acolhimento e formação.' },
   { id: 'mariam-baouardy', name: 'Santa Maria de Jesus Crucificado (Mariam Baouardy)', dates: '1846–1878', focus: 'Carmelita e mística', summary: 'Carmelita palestina, participou da fundação de mosteiros em Mangalore e Belém.' },
   { id: 'maria-canossa', name: 'Santa Madalena de Canossa', dates: '1774–1835', focus: 'Fundadora e educadora', summary: 'Fundou as Filhas da Caridade e os Filhos da Caridade Canossianos, dedicados à educação e à catequese.' },
-  { id: 'maria-crescencia', name: 'Santa Maria Crescência Pérez', dates: '1897–1932', focus: 'Religiosa e enfermeira', summary: 'Religiosa argentina da congregação das Filhas de Maria Santíssima do Horto, trabalhou no cuidado de doentes.' },
+  { id: 'maria-crescencia', name: 'Santa Maria Crescência Pérez', dates: '1897–1932', focus: 'Religiosa e enfermeira', summary: 'Religiosa argentina da congregação das Filhas de Maria Santíssima do Horto, trabalhou no cuidado de doentes.', image: 'maria-crescencia.png' },
   { id: 'maria-troncatti', name: 'Santa Maria Troncatti', dates: '1883–1969', focus: 'Missionária e enfermeira', summary: 'Filha de Maria Auxiliadora, atuou como enfermeira e missionária entre comunidades Shuar no Equador.' },
   { id: 'maria-bernarda-butler', name: 'Santa Maria Bernarda Bütler', dates: '1848–1924', focus: 'Missionária e fundadora', summary: 'Religiosa suíça, fundou as Franciscanas Missionárias de Maria Auxiliadora e trabalhou na Colômbia e no Equador.' },
   { id: 'maria-mazzarello', name: 'Santa Maria Domingas Mazzarello', dates: '1837–1881', focus: 'Fundadora salesiana', summary: 'Cofundou com Dom Bosco o Instituto das Filhas de Maria Auxiliadora, dedicado à educação de meninas.' },
@@ -253,7 +256,7 @@ const MEN: Seed[] = [
   { id: 'cirilo-alexandria', name: 'São Cirilo de Alexandria', dates: 'c. 376–444', focus: 'Bispo e teólogo', summary: 'Patriarca de Alexandria, teve papel central nos debates cristológicos do Concílio de Éfeso.' },
   { id: 'damiao-roma', name: 'São Damião de Roma', dates: 'séc. III–IV', focus: 'Médico e mártir', summary: 'Venerado com Cosme na tradição cristã como médico que atendia sem cobrar.' },
   { id: 'denis-paris', name: 'São Dênis de Paris', dates: 'séc. III', focus: 'Bispo e mártir', summary: 'Bispo venerado como padroeiro de Paris; a tradição associa sua missão à evangelização da Gália.' },
-  { id: 'didaco-alcala', name: 'São Diogo de Alcalá', dates: 'c. 1400–1463', focus: 'Franciscano e irmão leigo', summary: 'Franciscano espanhol, serviu em missões nas Canárias e em obras de assistência na Espanha.' },
+  { id: 'didaco-alcala', name: 'São Diogo de Alcalá', dates: 'c. 1400–1463', focus: 'Franciscano e irmão leigo', summary: 'Franciscano espanhol, serviu em missões nas Canárias e em obras de assistência na Espanha.', image: 'didaco-alcala.png' },
   { id: 'edmundo-campion', name: 'Santo Edmundo Campion', dates: '1540–1581', focus: 'Jesu­íta e mártir inglês', summary: 'Jesu­íta inglês, escreveu e pregou em segredo durante a perseguição aos católicos na Inglaterra.' },
   { id: 'edmundo-rich', name: 'Santo Edmundo de Abingdon', dates: 'c. 1175–1240', focus: 'Arcebispo e professor', summary: 'Professor de Oxford e arcebispo de Cantuária, defendeu a liberdade da Igreja e a reforma clerical.' },
   { id: 'eduardo-confessor', name: 'Santo Eduardo, o Confessor', dates: 'c. 1003–1066', focus: 'Rei da Inglaterra', summary: 'Rei inglês, associado à fundação da Abadia de Westminster e venerado como governante cristão.' },
@@ -283,7 +286,7 @@ const MEN: Seed[] = [
   { id: 'girolamo-emiliani', name: 'São Jerônimo Emiliani', dates: '1486–1537', focus: 'Fundador e educador', summary: 'Leigo veneziano, fundou os Clérigos Regulares de Somasca e organizou casas para órfãos.' },
   { id: 'gregorio-nazianzo', name: 'São Gregório de Nazianzo', dates: 'c. 329–390', focus: 'Bispo e doutor da Igreja', summary: 'Bispo e teólogo capadócio, é lembrado por seus discursos e pela defesa da doutrina trinitária.' },
   { id: 'gregorio-magno', name: 'São Gregório Magno', dates: 'c. 540–604', focus: 'Papa e doutor da Igreja', summary: 'Papa, organizador pastoral e autor de obras bíblicas; enviou a missão de Agostinho à Inglaterra.' },
-  { id: 'gregorio-vii', name: 'São Gregório VII', dates: 'c. 1015–1085', focus: 'Papa e reformador', summary: 'Papa associado à reforma eclesial do século XI e à controvérsia das investiduras.' },
+  { id: 'gregorio-vii', name: 'São Gregório VII', dates: 'c. 1015–1085', focus: 'Papa e reformador', summary: 'Papa associado à reforma eclesial do século XI e à controvérsia das investiduras.', image: 'gregorio-vii.png' },
   { id: 'gregorio-nyssa', name: 'São Gregório de Nissa', dates: 'c. 335–395', focus: 'Bispo e teólogo', summary: 'Bispo capadócio e escritor, desenvolveu reflexões sobre a Trindade, a criação e a vida espiritual.' },
   { id: 'gregorio-taumaturgo', name: 'São Gregório Taumaturgo', dates: 'c. 213–270', focus: 'Bispo e teólogo', summary: 'Bispo de Neocesareia, é conhecido por uma profissão de fé trinitária e por relatos de evangelização.' },
   { id: 'guido-anderlecht', name: 'São Guido de Anderlecht', dates: 'c. 950–1012', focus: 'Leigo e peregrino', summary: 'Leigo belga venerado como peregrino e sacristão; sua memória se difundiu em Anderlecht.' },
@@ -366,7 +369,7 @@ const MEN: Seed[] = [
   { id: 'tarcisio-roma', name: 'São Tarcísio', dates: 'séc. III', focus: 'Jovem mártir romano', summary: 'Jovem cristão venerado em Roma; a tradição o associa ao serviço eucarístico.' },
   { id: 'telesforo-roma', name: 'São Telésforo', dates: 'séc. II', focus: 'Bispo de Roma e mártir', summary: 'Venerado entre os primeiros bispos de Roma e lembrado como mártir.' },
   { id: 'teodoro-studita', name: 'São Teodoro Estudita', dates: '759–826', focus: 'Abade e escritor', summary: 'Abade de Studion, defendeu a vida monástica e escreveu sobre a veneração de imagens.' },
-  { id: 'tomas-becket', name: 'São Tomás Becket', dates: '1119–1170', focus: 'Arcebispo e mártir', summary: 'Arcebispo de Cantuária, entrou em conflito com Henrique II sobre a autonomia eclesial e foi assassinado na catedral.' },
+  { id: 'tomas-becket', name: 'São Tomás Becket', dates: '1119–1170', focus: 'Arcebispo e mártir', summary: 'Arcebispo de Cantuária, entrou em conflito com Henrique II sobre a autonomia eclesial e foi assassinado na catedral.', image: 'tomas-becket.png' },
   { id: 'tomas-more', name: 'São Tomás More', dates: '1478–1535', focus: 'Leigo, jurista e mártir', summary: 'Jurista e chanceler inglês, escreveu sobre política e consciência antes de ser executado por ordem de Henrique VIII.' },
   { id: 'tomas-apostolo', name: 'São Tomé Apóstolo', dates: 'séc. I', focus: 'Apóstolo', summary: 'Um dos Doze, é lembrado no Evangelho de João por sua profissão de fé no Ressuscitado.' },
   { id: 'tomas-villanova', name: 'São Tomás de Villanova', dates: '1488–1555', focus: 'Arcebispo e benfeitor', summary: 'Agostiniano e arcebispo de Valência, organizou assistência a pessoas pobres e formação clerical.' },
@@ -411,6 +414,8 @@ const MEN: Seed[] = [
 
 function toCatalogFigure(seed: Seed, gender: 'mulher' | 'homem'): Saint {
   const prefix = /^(Beato|Beata)\s/i.test(seed.name) ? 'Beato(a) — beatificação reconhecida' : /^Venerável\s/i.test(seed.name) ? 'Venerável — virtudes heroicas reconhecidas' : 'Santo(a) venerado(a) na tradição católica'
+  const bio = CATALOG_BIOGRAPHIES[seed.id] ?? CATALOG_SUPPLEMENT[seed.id]
+  const profile = bio ? CATALOG_TEST_PROFILES[seed.id] : undefined
   return {
     id: seed.id,
     name: seed.name,
@@ -428,6 +433,8 @@ function toCatalogFigure(seed: Seed, gender: 'mulher' | 'homem'): Saint {
     sources: `Índices biográficos consultados: Catholic Online, lista alfabética de ${gender === 'mulher' ? 'santas' : 'santos'} (classificação e cronologia geral): ${gender === 'mulher' ? 'https://www.catholic.org/saints/female.php' : 'https://www.catholic.org/saints/stindex.php'}; Find a Saint (fontes para verificação individual: https://www.findasaint.org/). Esta ficha é introdutória e requer conferência em fonte biográfica específica.`,
     ecclesialStatus: prefix,
     statusSource: 'Classificação preliminar conforme o índice biográfico citado; confirmar a situação individual em fonte eclesial oficial antes da publicação final.',
+    ...(bio ?? {}),
+    ...(profile ?? {}),
   }
 }
 

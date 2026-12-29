@@ -54,6 +54,15 @@ summary{cursor:pointer;padding:.4rem 0}details p{margin:.2rem 0 .8rem;opacity:.8
 .saints-directory__link:hover span{color:var(--gold)}
 @media (max-width:900px){.saints-directory__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:540px){.saints-directory__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.page.saints-directory{padding-right:clamp(2.8rem,4vw,4rem)}
+.saints-directory__group{margin:0 0 2.5rem}
+.saints-directory__letter{margin:0 0 .8rem;color:var(--gold);font-size:1.8rem;line-height:1;border-bottom:1px solid var(--bronze);padding-bottom:.35rem}
+.saints-alphabet{position:fixed;z-index:10;right:clamp(.2rem,1vw,.8rem);top:calc(var(--hh) + (100dvh - var(--hh))/2);transform:translateY(-50%);display:flex;flex-direction:column;width:1.8rem;height:min(36rem,calc(100dvh - var(--hh) - 1rem));padding:.15rem;border:1px solid rgba(138,90,50,.65);border-radius:1rem;background:rgba(29,19,12,.94);touch-action:none;user-select:none;-webkit-user-select:none}
+.saints-alphabet button{display:grid;place-items:center;flex:1 1 0;min-height:0;width:100%;padding:0;border:0;border-radius:1rem;background:transparent;color:var(--parch);font:600 clamp(9px,1.8dvh,12px)/1 Georgia,serif;cursor:pointer;transition:color .15s,background .15s}
+.saints-alphabet button[aria-disabled="true"]{opacity:.3;cursor:default}
+.saints-alphabet button[aria-current="location"]{background:var(--gold);color:var(--ink);box-shadow:0 0 10px rgba(201,162,75,.45)}
+.saints-alphabet button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .saint-profile{max-width:900px}
 .saint-profile__back{display:inline-block;margin-bottom:1.5rem;color:var(--gold);text-decoration:none}
 .saint-profile__back:hover{text-decoration:underline}

@@ -111,7 +111,7 @@ export default function TreatisePage({ data, meta }: { data: Treatise; meta: Tre
       {view !== null && <motion.div className="tp__progress" style={{ scaleX: bar }} />}
       <main className="page tp" id="tp-top">
         <AnimatePresence mode="wait">
-          {ch === null ? (
+          {view === null || ch === null ? (
             <motion.div key="overview" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <header className="page__head">
                 <p className="tp__kicker">{meta.kicker}</p>

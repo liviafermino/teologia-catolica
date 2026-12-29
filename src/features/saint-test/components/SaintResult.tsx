@@ -149,7 +149,7 @@ export default function SaintResult({ answers, onRestart }: { answers: Answers; 
 
         <section id="res-ranking" className="block">
           <h2>As 10 figuras com maior afinidade</h2>
-          <p className="note">O catálogo tem {SAINTS.length} pessoas da espiritualidade católica; {COMPARABLE_SAINT_COUNT} têm estimativas editoriais em pelo menos três dimensões e podem entrar no comparador. Os 400 registros catalográficos novos ainda não recebem pontuação, para não inventar perfis sem evidências individuais. O índice é interno e relativo; não é probabilidade nem porcentagem de semelhança real. O status eclesial aparece separado e não altera o resultado. Clique em um nome para conhecer o perfil.</p>
+          <p className="note">O catálogo tem {SAINTS.length} pessoas da espiritualidade católica; {COMPARABLE_SAINT_COUNT} têm estimativas editoriais em pelo menos três dimensões e podem entrar no comparador.  As fichas sem evidências individuais suficientes permanecem fora da pontuação. O índice é interno e relativo; não é probabilidade nem porcentagem de semelhança real. O status eclesial aparece separado e não altera o resultado. Clique em um nome para conhecer o perfil.</p>
           <p className="note">Perfis com menos de três dimensões comparáveis ficam fora do ranking, para evitar estimativas baseadas em evidência insuficiente.</p>
           <div className="rank">
             {topTen.map((m, i) => (
